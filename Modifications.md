@@ -1,5 +1,5 @@
 ## Function and General Use
-Within a patch file, Modifications essentially define a "match" value, along with some group of Actions to apply to a given subaction parameter when the match is fulfilled. A basic Mod declaration might look something like this:
+Within a patch file, Modifications essentially define a "match" value, along with some group of [Actions](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Actions) to apply to a given subaction parameter when the match is fulfilled. A basic Mod declaration might look something like this:
 
 >\<mod match = "00120000" evalMethod = "0">
 >
@@ -38,6 +38,15 @@ This value specifies which of the available comparison methods to use when evalu
 
 
 ## Optional Value: "Lock"
+This value can be used to ensure that certain digits of the parameter value are returned to their original values after this Mod's Action block is executed. This is read as an 8 digit binary number, where a '1's indicate that the corresponding digit in the parameter value is locked, while a '0' indicates that the corresponding digit is non-locked. So, for instance, a Mod declaration like this...
+
+>\<mod match = "0012XXXX" evalMethod = "0" lock = "00001111">
+>
+>	...
+>
+>\</mod\>
+
+... would lock the final four digits of any incoming parameter values, guaranteeing that they are the same after the Action block as they were before it. Importantly, note that this *restores* locked digits to there original state *after* running through the Action block. It *will not* affect the results of any individual Action within that block.
 
 ## Optional Value: "ExtraCondition"
 

@@ -6,7 +6,7 @@ This program aims to provide a relatively flexible, simple method of performing 
 3. Execute a series of manipulations to that parameter.
 
 ## Anatomy of a Patch
-Patches for this program are defined in XML files. These files are responsible for specifying candidates for modification, criteria for evaluating whether given instances of those candidates should be edited, and series of changes to be made when that criteria is met. In the parlance of the program, those parts of a patch file are referred to as "**Targets**", "**Modifications**", and "**Actions**" respectively.
+Patches for this program are defined in XML files, editable in any text editor. These files are responsible for specifying candidates for modification, criteria for evaluating whether given instances of those candidates should be edited, and series of changes to be made when that criteria is met. In the parlance of the program, those parts of a patch file are referred to as "**Targets**", "**Modifications**", and "**Actions**" respectively.
 
 ## Targets
 Patch targets are used to identify candidates for modification, and are composed of three essential components: a name, a subaction signature, and a parameter index. A target declaration within a patch file might look something like this:

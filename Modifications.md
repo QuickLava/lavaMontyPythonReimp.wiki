@@ -22,8 +22,23 @@ To avoid this situation, you can identify individual digits of the "match" value
 
 ... which identifies the second half of the "match" value as passthrough digits, allowing it to match any parameter where the first half is 0x0012, regardless of the second half. This works by treating the passthrough digits as identical to any passed in parameter; so if, for example, we were checking against a parameter value of "0012001A", the passthrough digits in our "match" value would change to match those in the param value, resulting in a "match" value of "0012001A". These two values would of course evaluate as equal, and thus trigger any Actions in this Mod. In a different scenario where we're checking against a parameter value of "001D0002", the "match" value would similarly adopt those passthrough digits and become "00120002", but because "001D0002" isn't equivalent to "00120002", none of the contained Actions will be triggered.
 
+## The "EvalMethod" Value
+This value specifies which of the available comparison methods to use when evaluating whether or not to execute a Mod's Action block. Those values are as follows:
+
+| Value | Method Name (Appearance in Logs) | Description                                                                                                     |
+|-------|----------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| 00    | Equal (==)                       | Evaluates to true if the "match" value and parameter value are equivalent.                                      |
+| 01    | Not Equal (!=)                   | Evaluates to true if the "match" value and parameter value are not equivalent.                                  |
+| 02    | Greater Than (>)                 | Evaluates to true if the "match" value is greater than the parameter value.                                     |
+| 03    | Greater Than or Equal To (>=)    | Evaluates to true if the "match" value is greater than or equivalent to the parameter value.                    |
+| 04    | Less Than (<)                    | Evaluates to true if the "match" value is less than the parameter value.                                        |
+| 05    | Less Than or Equal To (<=)       | Evaluates to true if the "match" value is less than or equivalent to the parameter value.                       |
+| 06    | Bitwise AND (BIT_AND)            | Evaluates to true if any bits are set after the match value is Bitwise ANDed together with the parameter value. |
+| 07    | Bitwise XOR (BIT_XOR)            | Evaluates to true if any bits are set after the match value is Bitwise XORed together with the parameter value. |
+
+
 ## Optional Value: "Lock"
 
-## Optional Value: "Extra Condition"
+## Optional Value: "ExtraCondition"
 
-## Optional Value: "Param Index Redirect"
+## Optional Value: "ParamIndexRedirect"

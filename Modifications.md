@@ -1,10 +1,23 @@
 ## Function and General Use
-Within a patch file, Modifications define a match value, along with some group of Actions to apply to a given subaction parameter when the match is fulfilled. A basic modification declaration might look something like this:
+Within a patch file, Modifications essentially define a "match" value, along with some group of Actions to apply to a given subaction parameter when the match is fulfilled. A basic Mod declaration might look something like this:
 
->\<mod match = "0000001D"\ evalMethod = "0">
+>\<mod match = "00120000"\ evalMethod = "0">
 >
 >	...
 >
 >\</mod\>
 
-In this declaration, the "match" is a hexadecimal value which will be compared against found parameter values to determine whether to execute any actions it contains. This comparison will be done in the way specified by "evalMethod", which in this instance would check if the two values are equal to each other. So, in order for the actions contained in this entry to be executed, a parameter with the value 0x0000001D would need to be found by one of this patch's declared [Targets](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Targets/).
+In this declaration, "match" is a hexadecimal value which will be compared against found parameter values to determine whether or not to execute any Actions it contains. This comparison will be done in the way specified by "evalMethod", which in this instance would check if the two values are equal to each other. So, in order for the actions contained in this entry to be executed, a parameter with the value 0x00120000 would need to be found by one of this patch's declared [Targets](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Targets/).
+
+## The "Match" Value and Passthroughs ('X')
+When declaring modifications, it's sometimes the case that you actually only want to check *some* of a given parameter, not the whole thing. For instance, the "Graphic Effect" event's 0th parameter specifies the graphic it should spawn, and is read by the game in two halves. The first half determines the file ID that the desired graphic exists in, and the second half determines which graphic within that file to load. If we wanted to declare a mod which would trigger based only on the specified file ID of the requested graphic (ignoring what graphic within that file is requested), one would normally need to declare a mod for each possible param value. So if we were looking for all graphics in file 0x0012, we'd need to make declarations matching "00120000", "00120001", "00120002", and so on. 
+
+To avoid this situation, you can identify individual digits of the "match" value as "passthrough" values by writing an 'X' in their place. When this is done, any passthrough digit will be be treated as identical to the corresponding digit of the parameter it's being checked against. So, in this situation, we could instead declare a single modification...
+
+>\<mod match = "0012XXXX"\ evalMethod = "0">
+>
+>	...
+>
+>\</mod\>
+
+... which identifies the second half of the "match" value as passthrough digits, allowing it to match any parameter where the first half is 0x0012, regardless of the second half. This works by treating the passthrough digits as identical to any passed in parameter; so if, for example, we were checking against a parameter value of "0012001A", the passthrough digits in our "match" value would change to match those in the param value, resulting in a "match" value of "0012001A". These two values would of course evaluate as equal, and thus trigger any Actions in this Mod. In a different scenario where we're checking against a parameter value of "001D0002", the "match" value would similarly adopt those passthrough digits and become "00120002", but because "001D0002" isn't equivalent to "00120002", none of the contained Actions will be triggered.

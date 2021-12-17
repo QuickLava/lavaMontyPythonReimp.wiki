@@ -25,7 +25,7 @@ To avoid this situation, you can identify individual digits of the "match" value
 ## The "EvalMethod" Value
 This value specifies which of the available comparison methods to use when evaluating whether or not to execute a Mod's Action block. Those values are as follows:
 
-| Value | Method Name (Appearance in Logs) | Description                                                                                                     |
+| Value | Method Name (Logging Appearance) | Description                                                                                                     |
 |-------|----------------------------------|-----------------------------------------------------------------------------------------------------------------|
 | 00    | Equal (==)                       | Evaluates to true if the "match" value and parameter value are equivalent.                                      |
 | 01    | Not Equal (!=)                   | Evaluates to true if the "match" value and parameter value are not equivalent.                                  |

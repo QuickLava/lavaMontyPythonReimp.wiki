@@ -1,4 +1,3 @@
-# Targets
 Patch targets are used to identify candidates for modification, and are composed of three essential components: a name, a subaction signature, and a parameter index. A target declaration within a patch file might look something like this:
 
 	`<command name = "Graphic Effect" signature = "0x11001000" paramIndex="0"/>`

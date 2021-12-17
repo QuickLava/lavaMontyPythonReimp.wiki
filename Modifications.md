@@ -1,7 +1,7 @@
 ## Function and General Use
 Within a patch file, Modifications essentially define a "match" value, along with some group of Actions to apply to a given subaction parameter when the match is fulfilled. A basic Mod declaration might look something like this:
 
->\<mod match = "00120000"\ evalMethod = "0">
+>\<mod match = "00120000" evalMethod = "0">
 >
 >	...
 >
@@ -14,7 +14,7 @@ When declaring modifications, it's sometimes the case that you actually only wan
 
 To avoid this situation, you can identify individual digits of the "match" value as "passthrough" values by writing an 'X' in their place. When this is done, any passthrough digit will be be treated as identical to the corresponding digit of the parameter it's being checked against. So, in this situation, we could instead declare a single modification...
 
->\<mod match = "0012XXXX"\ evalMethod = "0">
+>\<mod match = "0012XXXX" evalMethod = "0">
 >
 >	...
 >

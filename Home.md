@@ -6,8 +6,5 @@ This program aims to provide a relatively flexible, simple method of performing 
 3. Execute a series of manipulations to that parameter.
 
 ## Anatomy of a Patch
-Patches for this program are defined in XML files, editable in any text editor. These files are responsible for specifying candidates for modification, criteria for evaluating whether given instances of those candidates should be edited, and series of changes to be made when that criteria is met. In the parlance of the program, those parts of a patch file are referred to as "**[Targets](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Targets)**", "**Modifications**", and "**Actions**" respectively.
-
-## Modifications
-## Actions
+Patches for this program are defined in XML files, editable in any text editor. These files are responsible for specifying candidates for modification, criteria for evaluating whether given instances of those candidates should be edited, and series of changes to be made when that criteria is met. In the parlance of the program, those parts of a patch file are referred to as "**[Targets](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Targets)**", "**[Modifications](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Modifications)**", and "**[Actions](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Actions)**" respectively.
 

@@ -27,7 +27,7 @@ This value specifies which of the available comparison methods to use when evalu
 
 | Value | Method Name (Logging Appearance) | Description                                                                                                     |
 |-------|----------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| 00    | Equal (==)                       | Evaluates to true if the parameter value and the "match" value are equivalent.                                      |
+| 00    | Equal (==)                       | Evaluates to true if the parameter value and the "match" value are equivalent. This is the default value.                                      |
 | 01    | Not Equal (!=)                   | Evaluates to true if the parameter value and the "match" value are not equivalent.                                  |
 | 02    | Greater Than (>)                 | Evaluates to true if the parameter value is greater than the "match" value.                                     |
 | 03    | Greater Than or Equal To (>=)    | Evaluates to true if the parameter value is greater than or equivalent to the "match" value.                    |
@@ -35,7 +35,6 @@ This value specifies which of the available comparison methods to use when evalu
 | 05    | Less Than or Equal To (<=)       | Evaluates to true if the parameter value is less than or equivalent to the "match" value.                       |
 | 06    | Bitwise AND (BIT_AND)            | Evaluates to true if any bits are set after the parameter value is Bitwise ANDed together with the "match" value. |
 | 07    | Bitwise XOR (BIT_XOR)            | Evaluates to true if any bits are set after the parameter value is Bitwise XORed together with the "match" value. |
-
 
 ## Optional Value: "Lock"
 This value can be used to ensure that certain digits of the parameter value are returned to their original values after this Mod's Action block is executed. This is read as an 8 digit binary number, where a '1's indicate that the corresponding digit in the parameter value is locked, while a '0' indicates that the corresponding digit is non-locked. So, for instance, a Mod declaration like this...
@@ -47,6 +46,8 @@ This value can be used to ensure that certain digits of the parameter value are 
 >\</mod\>
 
 ... would lock the final four digits of any incoming parameter values, guaranteeing that they are the same after the Action block as they were before it. Importantly, note that this *restores* locked digits to there original state *after* running through the Action block. It *will not* affect the results of any individual Action within that block.
+
+When no "lock" value is explicitly given, the Mod will default to a value of "00000000", meaning that no digits will be locked, functionally ignoring this feature.
 
 ## Optional Value: "ExtraCondition"
 This value can be used to (in addition to the usual "evalMethod" check) require that the previous Mod's match evaluated in a particular way in order for a Mod's Action block to trigger. The accepted values for this condition are as follows:
@@ -100,4 +101,4 @@ Continuing the "Graphic Effect" example, we can think of the above as accomplish
 1. If the incoming ID param value specifies a file ID of "0012"...
 2. ... AND this subaction event's "Bone" parameter (the parameter at index 1 for "Graphic Effect" subactions) isn't equal to "00000000", do some set of things to this "Bone" parameter.
 
-*Very important to note: these redirects only apply to the Mod within which they're declared. If there were an additional Mod after the one with the redirect, that Mod would once again consider the one declared in the active Target, not the one redirected to in the previous Mod.*
+Additionally, not explicitly specifying a "paramIndexRedirect" value within a Mod will have it ignore this feature. *Very important to note: these redirects only apply to the Mod within which they're declared. If there were an additional Mod after the one with the redirect, that Mod would once again consider the one declared in the active Target, not the one redirected to in the previous Mod.* 

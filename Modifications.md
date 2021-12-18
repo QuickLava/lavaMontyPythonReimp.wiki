@@ -23,7 +23,7 @@ To avoid this situation, you can identify individual digits of the "match" value
 ... which identifies the second half of the "match" value as passthrough digits, allowing it to match any parameter where the first half is 0x0012, regardless of the second half. This works by treating the passthrough digits as identical to any passed in parameter; so if, for example, we were checking against a parameter value of "0012001A", the passthrough digits in our "match" value would change to match those in the param value, resulting in a "match" value of "0012001A". These two values would of course evaluate as equal, and thus trigger any Actions in this Mod. In a different scenario where we're checking against a parameter value of "001D0002", the "match" value would similarly adopt those passthrough digits and become "00120002", but because "001D0002" isn't equivalent to "00120002", none of the contained Actions will be triggered.
 
 ## The "EvalMethod" Value
-This value specifies which of the available comparison methods to use when evaluating whether or not to execute a Mod's Action block. Those values are as follows:
+This value specifies which of the available comparison methods to use when evaluating whether or not to execute a Mod's Action block. Those methods are as follows:
 
 | Value | Method Name (Logging Appearance) | Description                                                                                                     |
 |-------|----------------------------------|-----------------------------------------------------------------------------------------------------------------|
@@ -49,5 +49,16 @@ This value can be used to ensure that certain digits of the parameter value are 
 ... would lock the final four digits of any incoming parameter values, guaranteeing that they are the same after the Action block as they were before it. Importantly, note that this *restores* locked digits to there original state *after* running through the Action block. It *will not* affect the results of any individual Action within that block.
 
 ## Optional Value: "ExtraCondition"
+This value can be used to (in addition to the usual "evalMethod" check) require that the previous Mod's match evaluated in a particular way in order for a Mod's Action block to trigger. The accepted values for this condition are as follows:
+
+| Value | Condition Name | Description                                                                               |
+|-------|----------------|-------------------------------------------------------------------------------------------|
+| 00    | None           | No extra condition will be checked. This is the default value.                            |
+| 01    | AND_PREV       | Requires that this Mod's "match" evaluates true, AND that the previous Mod was used.      |
+| 02    | AND_NOT_PREV   | Requires that this Mod's "match" evaluates true, AND that the previous Mod was not used.  |
+| 03    | OR_PREV        | Requires that this Mod's "match" evaluates true, OR that the previous Mod was used.       |
+| 04    | OR_NOT_PREV    | Requires that this Mod's "match" evaluates true, OR that the previous Mod was not used.   |
+| 05    | XOR_PREV       | Requires that this Mod's "match" evaluation and the previous Mod's are not the same.      |
+| 06    | XOR_NOT_PREV   | Requires that this Mod's "match" evaluation and the previous Mod's are the same.          |
 
 ## Optional Value: "ParamIndexRedirect"

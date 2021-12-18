@@ -27,14 +27,14 @@ This value specifies which of the available comparison methods to use when evalu
 
 | Value | Method Name (Logging Appearance) | Description                                                                                                     |
 |-------|----------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| 00    | Equal (==)                       | Evaluates to true if the "match" value and parameter value are equivalent.                                      |
-| 01    | Not Equal (!=)                   | Evaluates to true if the "match" value and parameter value are not equivalent.                                  |
-| 02    | Greater Than (>)                 | Evaluates to true if the "match" value is greater than the parameter value.                                     |
-| 03    | Greater Than or Equal To (>=)    | Evaluates to true if the "match" value is greater than or equivalent to the parameter value.                    |
-| 04    | Less Than (<)                    | Evaluates to true if the "match" value is less than the parameter value.                                        |
-| 05    | Less Than or Equal To (<=)       | Evaluates to true if the "match" value is less than or equivalent to the parameter value.                       |
-| 06    | Bitwise AND (BIT_AND)            | Evaluates to true if any bits are set after the match value is Bitwise ANDed together with the parameter value. |
-| 07    | Bitwise XOR (BIT_XOR)            | Evaluates to true if any bits are set after the match value is Bitwise XORed together with the parameter value. |
+| 00    | Equal (==)                       | Evaluates to true if the parameter value and the "match" value are equivalent.                                      |
+| 01    | Not Equal (!=)                   | Evaluates to true if the parameter value and the "match" value are not equivalent.                                  |
+| 02    | Greater Than (>)                 | Evaluates to true if the parameter value is greater than the "match" value.                                     |
+| 03    | Greater Than or Equal To (>=)    | Evaluates to true if the parameter value is greater than or equivalent to the "match" value.                    |
+| 04    | Less Than (<)                    | Evaluates to true if the parameter value is less than the "match" value.                                        |
+| 05    | Less Than or Equal To (<=)       | Evaluates to true if the parameter value is less than or equivalent to the "match" value.                       |
+| 06    | Bitwise AND (BIT_AND)            | Evaluates to true if any bits are set after the parameter value is Bitwise ANDed together with the "match" value. |
+| 07    | Bitwise XOR (BIT_XOR)            | Evaluates to true if any bits are set after the parameter value is Bitwise XORed together with the "match" value. |
 
 
 ## Optional Value: "Lock"
@@ -60,5 +60,26 @@ This value can be used to (in addition to the usual "evalMethod" check) require 
 | 04    | OR_NOT_PREV    | Requires that this Mod's "match" evaluates true, OR that the previous Mod was not used.   |
 | 05    | XOR_PREV       | Requires that this Mod's "match" evaluation and the previous Mod's are not the same.      |
 | 06    | XOR_NOT_PREV   | Requires that this Mod's "match" evaluation and the previous Mod's are the same.          |
+
+These can be used to create unique compound conditions, as well as chains of Mods, as seen in the example below.
+
+>\<mod match = "0012XXXX" evalMethod = "0">
+>
+>	...
+>
+>\</mod\>
+>
+>\<mod match = "XXXX0010" evalMethod = "5" extraCondition = "1"/>
+>
+>\<mod match = "XXXX0020" evalMethod = "3" extraCondition = "3">
+>
+>	...
+>
+>\</mod\>
+
+Following the "Graphic Effect" example established in the Passthrough section, considering incoming param values as consisting of a top half which specifies a file ID, and a bottom half which specifies a graphic within that file, this chain of mods can be thought of as accomplishing the following: 
+1. If the incoming ID param value specifies a file ID of "0012", do some set of things.
+2. Afterwards, if that param value *did* specify a file ID of "0012", AND the graphic it specifies within that file has an ID less than or equal to "0010"...
+3. OR an ID greater than or equal to "0020", do some other set of things.
 
 ## Optional Value: "ParamIndexRedirect"

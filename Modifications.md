@@ -80,6 +80,24 @@ These can be used to create unique compound conditions, as well as chains of Mod
 Following the "Graphic Effect" example established in the Passthrough section, considering incoming param values as consisting of a top half which specifies a file ID, and a bottom half which specifies a graphic within that file, this chain of mods can be thought of as accomplishing the following: 
 1. If the incoming ID param value specifies a file ID of "0012", do some set of things.
 2. Afterwards, if that param value *did* specify a file ID of "0012", AND the graphic it specifies within that file has an ID less than or equal to "0010"...
-3. OR an ID greater than or equal to "0020", do some other set of things.
+3. ... OR an ID greater than or equal to "0020", do some other set of things.
 
 ## Optional Value: "ParamIndexRedirect"
+This value can be used to cause this Mod to consider a subaction parameter different from the one declared by the currently active Target. Importantly, note that this will cause the "match" evaluation to be based on the parameter that the Mod has been redirected to. This is particularly useful if, for instance, you wanted to check the state of multiple parameters within an instance of the found Target, as demonstrated in the following:
+
+>\<mod match = "0012XXXX" evalMethod = "0">
+>
+>	...
+>
+>\</mod\>
+>\<mod match = "00000000" evalMethod = "1" extraCondition = "1" paramIndexRedirect = "1">
+>
+>	...
+>
+>\</mod\>
+
+Continuing the "Graphic Effect" example, we can think of the above as accomplishing the following:
+1. If the incoming ID param value specifies a file ID of "0012"...
+2. ... AND this subaction event's "Bone" parameter (the parameter at index 1 for "Graphic Effect" subactions) isn't equal to "00000000", do some set of things to this "Bone" parameter.
+
+*Very important to note: these redirects only apply to the Mod within which they're declared. If there were an additional Mod after the one with the redirect, that Mod would once again consider the one declared in the active Target, not the one redirected to in the previous Mod.*

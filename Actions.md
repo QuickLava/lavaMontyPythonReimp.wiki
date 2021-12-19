@@ -44,10 +44,14 @@ As mentioned previously, the "type" value decides what sort edit a given Action 
 | 0xB5  | BIT_ROTATE_L     | Rotates the incoming parameter value to the left by "value" bits.  |
 | 0xB6  | BIT_ROTATE_R     | Rotates the incoming parameter value to the right by "value" bits. |
 
+Note: If you'd like elaboration on how specifically these work, I'd look at [this](https://en.wikipedia.org/wiki/Bitwise_operation) Wikipedia article on the subject.
+
 ### The "0xC_" Instructions (C Stands for Caution)
 
 | Value | Instruction Name | Description                                                                       |
 |-------|------------------|-----------------------------------------------------------------------------------|
-| 0xC0  | RETARGET_PARAM   | Changes the parameter currently targeted by this Mod to the one at index "value". |
+| 0xC0  | RETARGET_PARAM   | Causes all subsequent Actions within this Mod to target the parameter at index "value". |
 | 0xC1  | CONVERT_PARAM    | Converts the parameter currently targeted by this Mod to type "value".            |
 | 0xC2  | SWAP_PARAM       | Swaps the parameter currently targeted by this Mod with the one at index "value". |
+
+Note: These work, but I'd recommend using these with caution. Just make sure you know what you're doing with these, pay attention to the changelogs to make sure you're getting the effects you intend to.

@@ -1,5 +1,5 @@
 ## Function and General Use
-In a patch file, Actions exist as "children" to [Modifications](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Modifications), and are the actual edits that get applied when one of those Mods gets triggered. Actions within a typical Mod might look something like this:
+In a patch file, Actions exist as "children" to [Modifications](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Modifications), and are the actual edits that get applied when one of those Mods gets triggered. There can be an aribtrary number of Actions within any given Mod, and will execute in order from top to bottom when a Mod is triggered. Actions within a typical Mod might look something like this:
 
 >\<mod match = "0012XXXX" evalMethod = "0" lock = "00001111">
 >
@@ -8,6 +8,8 @@ In a patch file, Actions exist as "children" to [Modifications](https://github.c
 >\</mod\>
 
 In this declaration, the "type" determines the kind of manipulation we'll be performing on the param value which triggered this Mod's Action block, and the "value" is, well, the value which this Action will use in making its edit. In this case, the "type" is 0x01 (the "Replace" Action) and the "value" is "017A0000", so this Action will simply replace the incoming param value with "017A0000".
+
+Additionally, 
 
 ## The "Type" Value
 As mentioned previously, the "type" value decides what sort edit a given Action will perform. The valid "type" values are outlined below:

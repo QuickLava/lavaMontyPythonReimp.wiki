@@ -9,8 +9,6 @@ In a patch file, Actions exist as "children" to [Modifications](https://github.c
 
 In this declaration, the "type" determines the kind of manipulation we'll be performing on the param value which triggered this Mod's Action block, and the "value" is, well, the value which this Action will use in making its edit. In this case, the "type" is 0x01 (the "Replace" Action) and the "value" is "017A0000", so this Action will simply replace the incoming param value with "017A0000".
 
-Additionally, 
-
 ## The "Type" Value
 As mentioned previously, the "type" value decides what sort edit a given Action will perform. The valid "type" values are outlined below:
 

@@ -14,6 +14,11 @@ As mentioned previously, the "type" value decides what sort edit a given Action 
 
 ### The "0x0_" Instructions
 
+| Value | Instruction Name | Description                                                                          |
+|-------|------------------|--------------------------------------------------------------------------------------|
+| 0x00  | REP              | Replaces the incoming parameter value with "value".                                  |
+
+
 ### The "0xA_" Instructions (A Stands for Arithmetic) 
 
 | Value | Instruction Name | Description                                                                          |
@@ -40,3 +45,9 @@ As mentioned previously, the "type" value decides what sort edit a given Action 
 | 0xB6  | BIT_ROTATE_R     | Rotates the incoming parameter value to the right by "value" bits. |
 
 ### The "0xC_" Instructions (C Stands for Caution)
+
+| Value | Instruction Name | Description                                                                       |
+|-------|------------------|-----------------------------------------------------------------------------------|
+| 0xC0  | RETARGET_PARAM   | Changes the parameter currently targeted by this Mod to the one at index "value". |
+| 0xC1  | CONVERT_PARAM    | Converts the parameter currently targeted by this Mod to type "value".            |
+| 0xC2  | SWAP_PARAM       | Swaps the parameter currently targeted by this Mod with the one at index "value". |

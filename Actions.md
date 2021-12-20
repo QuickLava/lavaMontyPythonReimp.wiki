@@ -1,5 +1,5 @@
 ## Function and General Use
-In a patch file, Actions exist as "children" to [Modifications](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Modifications), and are the actual edits that get applied when one of those Mods gets triggered. There can be an aribtrary number of Actions within any given Mod, and will execute in order from top to bottom when a Mod is triggered. Actions within a typical Mod might look something like this:
+In a patch file, Actions exist as "children" to [Modifications](https://github.com/QuickLava/lavaMontyPythonReimp/wiki/Modifications). They define the series of actual edits that get applied when a Mod gets triggered. There can be an aribtrary number of Actions within any given Mod, and they'll be executed in order from top to bottom when a Mod is triggered.An Action within a typical Mod might look something like this:
 
 >\<mod match = "0012XXXX" evalMethod = "0" lock = "00001111">
 >

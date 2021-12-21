@@ -17,7 +17,7 @@ As mentioned previously, the "type" value decides what sort edit a given Action 
 | Value | Instruction Name | Description                                                                                  |
 |-------|------------------|----------------------------------------------------------------------------------------------|
 | 0x00  | REP              | Replaces the incoming parameter value with "value".                                          |
-| 0x00  | RAND             | Replaces the incoming parameter value with a random number between 0 and "value" (inclusive).|
+| 0x01  | RAND             | Replaces the incoming parameter value with a random number between 0 and "value" (inclusive).|
 
 
 ### The "0xA_" Instructions (A Stands for Arithmetic) 

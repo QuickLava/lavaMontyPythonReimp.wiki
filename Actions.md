@@ -14,23 +14,26 @@ As mentioned previously, the "type" value decides what sort edit a given Action 
 
 ### The "0x0_" Instructions
 
-| Value | Instruction Name | Description                                                                          |
-|-------|------------------|--------------------------------------------------------------------------------------|
-| 0x00  | REP              | Replaces the incoming parameter value with "value".                                  |
+| Value | Instruction Name | Description                                                                                  |
+|-------|------------------|----------------------------------------------------------------------------------------------|
+| 0x00  | REP              | Replaces the incoming parameter value with "value".                                          |
+| 0x00  | RAND             | Replaces the incoming parameter value with a random number between 0 and "value" (inclusive).|
 
 
 ### The "0xA_" Instructions (A Stands for Arithmetic) 
 
 | Value | Instruction Name | Description                                                                          |
 |-------|------------------|--------------------------------------------------------------------------------------|
-| 0xA0  | INT_ADD          | Adds "value" (interpreted as an integer) to the incoming parameter value.        |
-| 0xA1  | INT_SUB          | Subtracts "value" (interpreted as an integer) from the incoming parameter value. |
+| 0xA0  | INT_ADD          | Adds "value" (interpreted as an integer) to the incoming parameter value.            |
+| 0xA1  | INT_SUB          | Subtracts "value" (interpreted as an integer) from the incoming parameter value.     |
 | 0xA2  | INT_MUL          | Multiplies the incoming parameter by "value" (interpreted as an integer).            |
 | 0xA3  | INT_DIV          | Divides the incoming parameter by "value" (interpreted as an integer).               |
-| 0xA4  | FLT_ADD          | Adds "value" (interpreted as a float) to the incoming parameter value.           |
-| 0xA5  | FLT_SUB          | Subtracts "value" (interpreted as a float) from the incoming parameter value.    |
-| 0xA6  | FLT_MUL          | Multiplies the incoming parameter by "value" (interpreted as a float).               |
-| 0xA7  | FLT_DIV          | Divides the incoming parameter by "value" (interpreted as a float).                  |
+| 0xA4  | INT_MOD          | Sets the incoming parameter to the remainder from dividing the incoming param by "value" (interpreted as an integer).|
+| 0xA5  | SCLR_ADD          | Adds "value" (interpreted as a scalar) to the incoming parameter value.             |
+| 0xA6  | SCLR_SUB          | Subtracts "value" (interpreted as a scalar) from the incoming parameter value.      |
+| 0xA7  | SCLR_MUL          | Multiplies the incoming parameter by "value" (interpreted as a scalar).             |
+| 0xA8  | SCLR_DIV          | Divides the incoming parameter by "value" (interpreted as a scalar).                |
+| 0xA9  | SCLR_MOD          | Sets the incoming parameter to the remainder from dividing the incoming param by "value" (interpreted as a scalar).|
 
 ### The "0xB_" Instructions (B Stands for Bitwise)
 
@@ -46,12 +49,12 @@ As mentioned previously, the "type" value decides what sort edit a given Action 
 
 Note: If you'd like elaboration on how specifically these work, I'd look at [this](https://en.wikipedia.org/wiki/Bitwise_operation) Wikipedia article on the subject.
 
-### The "0xC_" Instructions (C Stands for Caution)
+### The "0xF_" Instructions
 
 | Value | Instruction Name | Description                                                                       |
 |-------|------------------|-----------------------------------------------------------------------------------|
-| 0xC0  | RETARGET_PARAM   | Causes all subsequent Actions within this Mod to target the parameter at index "value". |
-| 0xC1  | CONVERT_PARAM    | Converts the parameter currently targeted by this Mod to type "value".            |
-| 0xC2  | SWAP_PARAM       | Swaps the parameter currently targeted by this Mod with the one at index "value". |
+| 0xF0  | RETARGET_PARAM   | Causes all subsequent Actions within this Mod to target the parameter at index "value". |
+| 0xF1  | CONVERT_PARAM    | Converts the parameter currently targeted by this Mod to type "value".            |
+| 0xF2  | SWAP_PARAM       | Swaps the parameter currently targeted by this Mod with the one at index "value". |
 
-Note: These work, but I'd recommend using these with caution. Just make sure you know what you're doing with these, pay attention to the changelogs to make sure you're getting the effects you intend to.
+Note: These work, but I'd recommend using these very carefully. Just make sure you know what you're doing with these, pay attention to the changelogs to make sure you're getting the effects you intend to, easy to mess things up with these.
